@@ -31,7 +31,7 @@ The pane falls behind mostly on a burst of outside changes, such as a sync clien
 
 A copy of the vault ships with every release. You can access it via any of the following:
 
-1. Running the **`File Explorer Reload`: Open demo vault** command.
+1. Running the `File Explorer Reload: Open demo vault` command.
 2. Downloading `file-explorer-reload-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-file-explorer-reload/releases). It unzips into a single `file-explorer-reload-demo-vault-<version>` folder.
 3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
 
@@ -101,7 +101,7 @@ Contributions are welcome — see [CONTRIBUTING](./CONTRIBUTING.md) to get set u
 
 Open issues through the [issue forms](https://github.com/mnaoumov/obsidian-file-explorer-reload/issues/new/choose), not as blank issues.
 
-To report a bug from inside Obsidian, run the **`File Explorer Reload`: Report a bug** command. It opens the bug form with the plugin version, the Obsidian version and your operating system already filled in.
+To report a bug from inside Obsidian, run the `File Explorer Reload: Report a bug` command. It opens the bug form with the plugin version, the Obsidian version and your operating system already filled in.
 
 Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing for you) skips the form, and `gh issue create --template` cannot load an issue form. In that case, open the matching form in [`.github/ISSUE_TEMPLATE/`](https://github.com/mnaoumov/obsidian-file-explorer-reload/tree/HEAD/.github/ISSUE_TEMPLATE), copy every field as a `### <label>` heading in the form's order, and fill in each one. Always state the plugin version, the Obsidian version and your operating system.
 

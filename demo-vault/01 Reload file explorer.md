@@ -1,6 +1,6 @@
 # Reload file explorer
 
-The **Reload File Explorer** command refreshes the file list shown in the **File Explorer** pane so it matches what is actually on disk. It also adds **Reload Folder** and **Reload Folder with Subfolders** items to the folder right-click menu for refreshing just a part of the tree.
+The `Reload File Explorer` command refreshes the file list shown in the **File Explorer** pane so it matches what is actually on disk. It also adds **Reload Folder** and **Reload Folder with Subfolders** items to the folder right-click menu for refreshing just a part of the tree.
 
 ## When it helps
 

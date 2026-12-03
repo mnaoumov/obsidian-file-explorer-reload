@@ -18,6 +18,7 @@ Every button says what it does by hand, so you can do it the manual way instead 
 ## Features
 
 - [01 Reload file explorer](<./01 Reload file explorer.md>)
+- [02 Settings](<./02 Settings.md>)
 
 ## Materials
 

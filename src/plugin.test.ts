@@ -1,9 +1,11 @@
 import type {
   App as AppType,
   Command,
-  PluginManifest
+  PluginManifest,
+  SettingDefinitionItem
 } from 'obsidian';
 
+import { PluginSettingsTabComponent } from '@mnaoumov/obsidian-lib/components/plugin-settings-tab-component';
 import { castTo } from '@mnaoumov/typescript-lib/object-utils';
 import { App } from 'obsidian-test-mocks/obsidian';
 import {
@@ -16,6 +18,7 @@ import {
 } from 'vitest';
 
 import { FileExplorerReloadButtonComponent } from './file-explorer-reload-button-component.ts';
+import { PluginSettingsTab } from './plugin-settings-tab.ts';
 import { Plugin } from './plugin.ts';
 
 const STRICT_PROXY_TARGET_SYMBOL = Symbol.for('strictProxyTarget');
@@ -106,7 +109,38 @@ describe('Plugin', () => {
     castTo<LoadedFlagHolder>(plugin).loaded__ = true;
     plugin.unload();
   });
+
+  it('should add the command switches of the context-menu commands to the settings tab', async () => {
+    const plugin = new Plugin(app, manifest);
+    const addChildSpy = vi.spyOn(plugin, 'addChild');
+    const addSettingTabSpy = vi.spyOn(plugin, 'addSettingTab');
+
+    await plugin.onload();
+
+    const settingsTabComponent = addChildSpy.mock.results
+      .map((result) => castTo<unknown>(result.value))
+      .find((child) => child instanceof PluginSettingsTabComponent);
+    castTo<PluginSettingsTabComponent>(settingsTabComponent).load();
+    const settingsTab = addSettingTabSpy.mock.calls
+      .map((call) => call[0])
+      .find((tab) => tab instanceof PluginSettingsTab);
+
+    const names = collectSettingNames(castTo<PluginSettingsTab>(settingsTab).getSettingDefinitions());
+    expect(names).toContain('Reload folder');
+    expect(names).toContain('Reload folder with subfolders');
+
+    castTo<LoadedFlagHolder>(plugin).loaded__ = true;
+    plugin.unload();
+  });
 });
+
+function collectSettingNames(items: readonly SettingDefinitionItem[]): string[] {
+  return items.flatMap((item) => [
+    ...('name' in item ? [item.name] : []),
+    ...('items' in item ? collectSettingNames(castTo<SettingDefinitionItem[]>(item.items)) : [])
+  ]);
+}
+
 function seedOnRawTarget(strictProxiedObject: object, key: string, value: unknown): void {
   const rawTarget = castTo<object | undefined>(Reflect.get(strictProxiedObject, STRICT_PROXY_TARGET_SYMBOL)) ?? strictProxiedObject;
   Reflect.set(rawTarget, key, value);

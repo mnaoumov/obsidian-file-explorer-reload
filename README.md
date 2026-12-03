@@ -42,7 +42,7 @@ A copy of the vault ships with every release. You can access it via any of the f
 - Every reload also picks up files whose content changed on disk: a file whose size or modification time differs from what Obsidian holds is re-read, so an open note shows the new text and its links and properties update.
 - After every reload, a notice says what it changed (how many items were added, removed or re-read), or that the tree was already up to date.
 
-The one setting, **Show reload button**, hides that header button.
+Turn off **Show reload button** in the settings to hide that header button. **Commands and menus** in the settings takes the two folder items out of the right-click menu, or out of their submenu. [02 Settings](<./demo-vault/02 Settings.md>)
 
 ## See also
 

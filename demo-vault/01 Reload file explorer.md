@@ -4,7 +4,7 @@ The `Reload File Explorer` command refreshes the file list shown in the **File E
 
 ## When it helps
 
-When you copy, move, or delete files **outside** Obsidian (from your operating system's file manager or a script) while Obsidian stays open, the **File Explorer** pane sometimes does not catch up: it keeps showing files that no longer exist, or misses files that were just added. Reloading the pane fixes this without closing and reopening Obsidian or running **Reload app without saving**, which is slow for large vaults.
+When you copy, move, or delete files **outside** Obsidian (from your operating system's file manager or a script) while Obsidian stays open, the **File Explorer** pane sometimes does not catch up: it keeps showing files that no longer exist, or misses files that were just added. Reloading the pane fixes this without closing and reopening Obsidian or running `Reload app without saving`, which is slow for large vaults.
 
 ## Try it
 

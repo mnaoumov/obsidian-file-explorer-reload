@@ -24,13 +24,6 @@
       "expect": "17.10.3",
       "manualCheck": "Remove the override when sdl declares an eslint-plugin-n of 17.22 or later. Re-run npm audit and lint."
     },
-    "@mnaoumov/typescript-dev-toolkit": {
-      "section": "devDependencies",
-      "why": "@mnaoumov/obsidian-dev-toolkit 13.0.0, the newest release, depends on the typescript-dev-toolkit range below. A caret range here floats to 11.x, which installs a second copy, and the build scripts then fail tsc: wrapCliTask from the root copy rejects the CliTaskResult class from the nested copy (TS2322, 'isSuccessful' is protected). The pin is exact so the sweep does not re-float it, and it keeps one deduped copy.",
-      "check": "npm view @mnaoumov/obsidian-dev-toolkit@latest dependencies.@mnaoumov/typescript-dev-toolkit",
-      "expect": "^10.0.0",
-      "manualCheck": "When the toolkit's latest release moves to typescript-dev-toolkit 11 or later, return this devDependency to a caret range on that line and delete this entry."
-    },
     "@puppeteer/browsers": {
       "section": "overrides",
       "why": "Clears GHSA-jmr9-qjv8-65gv (extract-zip unvalidated symlink path traversal, 8 high advisories) and nothing else. extract-zip is vulnerable at every published version, so there is no patched version to override it to, and the direct dependency cannot be bumped either: obsidian-integration-testing is already latest and pins webdriverio, and even the newest webdriverio still reaches extract-zip through @wdio/utils -> @puppeteer/browsers ^2.x. @puppeteer/browsers@3 replaced extract-zip with modern-tar, so forcing 3.x on @wdio/utils - the only consumer left on 2.x - removes the subtree entirely. It also dedupes: puppeteer-core already brings 3.2.0 into this tree, so the override collapses two copies into one rather than adding anything. The major bump is safe because @wdio/utils imports only install, canDownload, resolveBuildId, detectBrowserPlatform, Browser, ChromeReleaseChannel, computeExecutablePath and the InstallOptions type, all still exported by 3.x with compatible signatures, and both packages are ESM-only. NEVER take the `npm audit fix --force` remedy here: it downgrades obsidian-integration-testing from 10.x to 1.1.2.",

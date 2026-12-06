@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 1.6.0
+
+This release has 1 new feature, 1 fix and 5 documentation changes. 5 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- let the user hide the right-click menu commands, or show them outside their group
+
+### Fixed
+
+- float `@mnaoumov/typescript-dev-toolkit` to `^11.1.2`
+
+### Documentation
+
+- write a core command name as code
+- add the missing comma to the Debugging section
+- write the remaining command names as code
+- write bare command names as code
+- write command names as one code span
+
 ## 1.5.0
 
 This release has 3 new features, 1 fix and 3 documentation changes. 3 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.

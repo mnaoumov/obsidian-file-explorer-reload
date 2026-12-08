@@ -2,47 +2,79 @@
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-file-explorer-reload)](https://github.com/mnaoumov/obsidian-file-explorer-reload/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27file-explorer-reload%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/file-explorer-reload) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-file-explorer-reload?label=Obsidian)](https://github.com/mnaoumov/obsidian-file-explorer-reload/blob/main/manifest.json) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-file-explorer-reload)
 
-Copy, move or delete files outside [Obsidian](https://obsidian.md/) while it is open — from your file manager, a script, a sync client — and the File Explorer pane can fall behind what is actually on disk. It keeps listing files that are gone, misses files that arrived, and keeps showing the old text of a note another program rewrote.
+Brings the File Explorer pane back in line with the files on disk, after a file manager, a script or a sync client changed them while [Obsidian](https://obsidian.md/) was open.
 
-The usual remedy is **Reload app without saving**, which discards your whole session to refresh one pane and is slow on a large vault. This plugin refreshes only the files: the entire pane, a single folder, or a folder and everything beneath it.
+<!-- markdownlint-disable MD033 -->
 
-The pane falls behind mostly on a burst of outside changes, such as a sync client or a script touching many files at once: on Windows, Obsidian's own file watcher can drop part of such a burst. [`External Rename Handler`](https://community.obsidian.md/plugins/external-rename-handler) replaces that watcher with one that rescans the folder, so with it installed the pane already keeps up with a burst on a local disk. This plugin is then mostly for vaults without it, for paths no watcher sees (symlinked folders, network shares), and for a manual reload on demand.
+<a href="https://github.com/mnaoumov/obsidian-file-explorer-reload/blob/HEAD/images/films/reload.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mnaoumov/obsidian-file-explorer-reload/HEAD/images/films/reload.png"><img src="images/films/reload.gif" alt="A sync client adds three notes to the Inbox folder behind Obsidian's back, the File Explorer pane misses them, and one Reload file explorer command lists them" width="600"></picture></a>
+
+<!-- markdownlint-enable MD033 -->
+
+- Reload the whole pane from the Command Palette or a button in the File Explorer header, instead of `Reload app without saving`.
+- Reload one folder, or a folder and everything beneath it, from the folder's right-click menu.
+- Adds files that arrived, removes files that are gone, and re-reads files whose content changed on disk.
+- Follows symlinked folders and junctions, which Obsidian's own file watcher does not see.
+- A notice after every reload says what it changed, or that the pane was already up to date.
+
+## Quick start
+
+1. Install the plugin from [the official Community Plugins repository](https://community.obsidian.md/plugins/file-explorer-reload) and enable it. It runs on desktop only.
+2. Change a file in your vault folder from outside Obsidian, for example in your file manager.
+3. Click the reload button in the File Explorer header, or run `File Explorer Reload: Reload file explorer` from the Command Palette.
+
+The documentation is an interactive demo vault, with a button that writes a file behind Obsidian's back so you can watch a reload catch it. You can open it by:
+
+1. [Browsing it online](https://mnaoumov.dev/obsidian-file-explorer-reload/), with nothing installed.
+2. Running the `File Explorer Reload: Open demo vault` command.
+3. Downloading `file-explorer-reload-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-file-explorer-reload/releases).
+
+## Feature tour
+
+### Reload the whole pane
+
+Copy, move or delete files outside Obsidian while it is open, and the File Explorer pane can fall behind: it keeps listing files that are gone, misses files that arrived, and keeps showing the old text of a note another program rewrote. The usual remedy, `Reload app without saving`, discards your whole session to refresh one pane and is slow on a large vault. The `Reload file explorer` command and the header button rebuild only the file list, and pick up changed content too.
 
 <!-- markdownlint-disable MD033 -->
 
 <a href="https://github.com/mnaoumov/obsidian-file-explorer-reload/blob/HEAD/images/screenshots/screenshot-desktop-1.png"><img src="images/screenshots/screenshot-desktop-1.png" alt="Reload the whole file explorer from the command palette" width="600"></a>
 
-<details>
-<summary>More screenshots</summary>
+<!-- markdownlint-enable MD033 -->
 
-<div>
+More: [Reload file explorer](https://mnaoumov.dev/obsidian-file-explorer-reload/guides/reload-file-explorer/)
+
+### Reload one folder
+
+**Reload folder** and **Reload folder with subfolders** in a folder's right-click menu do the same for one part of the tree: the first only that folder, the second all the way down. On a large vault that is quicker than reloading everything.
+
+<!-- markdownlint-disable MD033 -->
+
 <a href="https://github.com/mnaoumov/obsidian-file-explorer-reload/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="Reload one folder, or a folder and all its subfolders" width="600"></a>
-</div>
-
-</details>
 
 <!-- markdownlint-enable MD033 -->
 
-## Demo vault
+More: [Reload file explorer](https://mnaoumov.dev/obsidian-file-explorer-reload/guides/reload-file-explorer/)
 
-**The documentation is a demo vault.** The feature has a note that explains what it does and why you would want it, with a nested folder to refresh.
+### With External Rename Handler
 
-**[Start reading here](<./demo-vault/00 Start.md>)** — it is plain markdown, so it works on `GitHub` with nothing installed.
+The pane falls behind mostly on a burst of outside changes, such as a sync client or a script touching many files at once. [`External Rename Handler`](https://community.obsidian.md/plugins/external-rename-handler) replaces Obsidian's file watcher with one that rescans the folder, so with it installed the pane already keeps up on a local disk. This plugin is then for vaults without it, for paths no watcher sees (symlinked folders, network shares), and for a reload on demand.
 
-A copy of the vault ships with every release. You can access it via any of the following:
+More: [Reload file explorer](https://mnaoumov.dev/obsidian-file-explorer-reload/guides/reload-file-explorer/)
 
-1. Running the `File Explorer Reload: Open demo vault` command.
-2. Downloading `file-explorer-reload-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-file-explorer-reload/releases). It unzips into a single `file-explorer-reload-demo-vault-<version>` folder.
-3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
+### Settings
 
-## What it does
+Turn off **Show reload button** to hide the header button. **Commands and menus** takes the two folder items out of the right-click menu, or out of their submenu.
 
-- `Reload File Explorer` rebuilds the whole pane from disk, from the Command Palette or the reload button in the File Explorer header. [01 Reload file explorer](<./demo-vault/01 Reload file explorer.md>)
-- **Reload Folder** and **Reload Folder with Subfolders** do the same for one part of the tree, from the folder right-click menu — the first shallow, the second all the way down. [01 Reload file explorer](<./demo-vault/01 Reload file explorer.md>)
-- Every reload also picks up files whose content changed on disk: a file whose size or modification time differs from what Obsidian holds is re-read, so an open note shows the new text and its links and properties update.
-- After every reload, a notice says what it changed (how many items were added, removed or re-read), or that the tree was already up to date.
+More: [Settings](https://mnaoumov.dev/obsidian-file-explorer-reload/guides/settings/)
 
-Turn off **Show reload button** in the settings to hide that header button. **Commands and menus** in the settings takes the two folder items out of the right-click menu, or out of their submenu. [02 Settings](<./demo-vault/02 Settings.md>)
+## Documentation
+
+- [Documentation](https://mnaoumov.dev/obsidian-file-explorer-reload/): the demo vault as a website.
+- [Reload file explorer](https://mnaoumov.dev/obsidian-file-explorer-reload/guides/reload-file-explorer/): the three commands, what a reload picks up, and a button to try it.
+- [Settings](https://mnaoumov.dev/obsidian-file-explorer-reload/guides/settings/): the reload button and the menu items.
+- [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `file-explorer-reload`) are hidden by default.
+- [Changelog](https://github.com/mnaoumov/obsidian-file-explorer-reload/blob/HEAD/CHANGELOG.md)
+- [Contributing](https://github.com/mnaoumov/obsidian-file-explorer-reload/blob/HEAD/CONTRIBUTING.md)
+- [Beta versions](https://github.com/mnaoumov/obsidian-file-explorer-reload/releases): install the latest beta with [BRAT](https://community.obsidian.md/plugins/obsidian42-brat), by clicking [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-file-explorer-reload).
 
 ## See also
 
@@ -62,32 +94,6 @@ Turn off **Show reload button** in the settings to hide that header button. **Co
 | [`Vault Refresh`](https://github.com/saltymouse/obsidian-vault-refresh) | Unlisted; ribbon button and command; adds new files; removes renamed or deleted ones | Same goal: also reloads one folder, shallow or recursive; no ribbon button |
 
 Last searched for similar plugins on 2026-11-20.
-
-## Installation
-
-The plugin is available in [the official Community Plugins repository](https://community.obsidian.md/plugins/file-explorer-reload).
-
-### Beta versions
-
-To install the latest beta release of this plugin (regardless if it is available in [the official Community Plugins repository](https://community.obsidian.md) or not), follow these steps:
-
-1. Ensure you have the [BRAT plugin](https://community.obsidian.md/plugins/obsidian42-brat) installed and enabled.
-2. Click [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-file-explorer-reload).
-3. An Obsidian pop-up window should appear. In the window, click the `Add plugin` button once and wait a few seconds for the plugin to install.
-
-## Debugging
-
-By default, debug messages for this plugin (id: `file-explorer-reload`) are hidden.
-
-If you need to enable them, refer to the [documentation](https://mnaoumov.dev/obsidian-lib/guides/debugging/).
-
-## Changelog
-
-All notable changes to this project will be documented in the [CHANGELOG](./CHANGELOG.md).
-
-## Contributing
-
-Contributions are welcome — see [CONTRIBUTING](./CONTRIBUTING.md) to get set up.
 
 ## Support
 

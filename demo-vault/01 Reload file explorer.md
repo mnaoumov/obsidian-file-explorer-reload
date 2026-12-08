@@ -6,6 +6,17 @@ The `Reload File Explorer` command refreshes the file list shown in the **File E
 
 When you copy, move, or delete files **outside** Obsidian (from your operating system's file manager or a script) while Obsidian stays open, the **File Explorer** pane sometimes does not catch up: it keeps showing files that no longer exist, or misses files that were just added. Reloading the pane fixes this without closing and reopening Obsidian or running `Reload app without saving`, which is slow for large vaults.
 
+## What a reload picks up
+
+- **Files added or removed outside Obsidian** appear in the pane or leave it.
+- **Files whose content changed on disk**: a file whose size or modification time differs from what Obsidian holds is re-read, so an open note shows the new text and its links and properties update.
+- **Linked folders**: symlinked folders and junctions are followed, and a link back to one of its own parent folders is skipped.
+- After every reload, a notice says what it changed (how many items were added, removed or re-read), or that the tree was already up to date.
+
+## With External Rename Handler
+
+The pane falls behind mostly on a burst of outside changes, such as a sync client or a script touching many files at once: on Windows, Obsidian's own file watcher can drop part of such a burst. [`External Rename Handler`](https://community.obsidian.md/plugins/external-rename-handler) replaces that watcher with one that rescans the folder, so with it installed the pane already keeps up with a burst on a local disk. This plugin is then mostly for vaults without it, for paths no watcher sees (symlinked folders, network shares), and for a manual reload on demand.
+
 ## Try it
 
 The interesting state - a File Explorer that disagrees with the disk - needs a file to appear without Obsidian being told. The button below does exactly what alt-tabbing to your file manager would: it writes straight to disk with Node's `fs`, never through Obsidian's vault API.

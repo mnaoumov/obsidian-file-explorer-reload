@@ -14,24 +14,26 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
 
 ## Commands
 
-| Task              | Command                    |
-|-------------------|----------------------------|
-| TypeScript check  | `npm run build:compile`    |
-| Build             | `npm run build`            |
-| Dev (watch)       | `npm run dev`              |
-| Lint              | `npm run lint`             |
-| Lint (fix)        | `npm run lint:fix`         |
-| Format            | `npm run format`           |
-| Format (check)    | `npm run format:check`     |
-| Spellcheck        | `npm run spellcheck`       |
-| Markdown lint     | `npm run lint:md`          |
-| Markdown lint fix | `npm run lint:md:fix`      |
-| Unit tests        | `npm test`                 |
-| Coverage          | `npm run test:coverage`    |
-| Integration tests | `npm run test:integration` |
-| Branch gate       | `npm run gate`             |
-| Docs site build   | `npm run docs:build`       |
-| Commit (wizard)   | `npm run commit`           |
+| Task              | Command                       |
+|-------------------|-------------------------------|
+| TypeScript check  | `npm run build:compile`       |
+| Build             | `npm run build`               |
+| Dev (watch)       | `npm run dev`                 |
+| Lint              | `npm run lint`                |
+| Lint (fix)        | `npm run lint:fix`            |
+| Format            | `npm run format`              |
+| Format (check)    | `npm run format:check`        |
+| Spellcheck        | `npm run spellcheck`          |
+| Markdown lint     | `npm run lint:md`             |
+| Markdown lint fix | `npm run lint:md:fix`         |
+| Unit tests        | `npm test`                    |
+| Coverage          | `npm run test:coverage`       |
+| Integration tests | `npm run test:integration`    |
+| Branch gate       | `npm run gate`                |
+| Docs site build   | `npm run docs:build`          |
+| Screenshots       | `npm run capture:screenshots` |
+| Demo film         | `npm run capture:films`       |
+| Commit (wizard)   | `npm run commit`              |
 
 ## Architecture
 
@@ -46,6 +48,11 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
   - `command-handlers/reload-folder-command-handler.ts` — `FolderCommandHandler`; reloads a single folder (non-recursive) from the folder context menu
   - `command-handlers/reload-folder-with-subfolders-command-handler.ts` — `FolderCommandHandler`; reloads a folder and its subfolders recursively
 - **`main` field** points to `src/main.ts` (Obsidian plugin source entry; built artifact is `dist/build/main.js`, not published to `npm`).
+
+## The demo film
+
+- **`src/captures/reload.desktop-capture.integration.test.ts` records the README's hero film** into `demo-films/reload/` (gitignored), and `npm run capture:films` encodes it into `images/films/reload.{gif,mp4,png}`, which are committed. It runs in its own `capture-films:desktop` `Vitest` project, apart from the `capture-screenshots:desktop` store shots, so neither refresh redoes the other.
+- **The film closes Obsidian's path watchers with `stopWatchPath`, never `stopWatch()`**: `stopWatch()` also sets the adapter's `handler` to `null`, so the plugin's reconcile calls then reach nothing and the reload reports files added that never appear.
 
 ## The documentation site
 

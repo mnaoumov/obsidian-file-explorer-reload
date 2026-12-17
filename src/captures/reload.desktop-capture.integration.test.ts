@@ -107,8 +107,9 @@ beforeAll(async () => {
     poll({ app, notePath }): boolean {
       return Boolean(app.vault.getFileByPath(notePath));
     },
-    async start({ app, explorerWidthInPixels }): Promise<void> {
-      app.vault.setConfig('showInlineTitle', false);
+    async start({ app, explorerWidthInPixels, lib: { useVaultConfig } }): Promise<void> {
+      // Set through the harness rather than `vault.setConfig`, so a late `vault.reloadConfig` cannot undo it.
+      await useVaultConfig({ values: { showInlineTitle: false } });
       app.updateInlineTitleDisplay();
 
       // The vault switcher would show the harness's generated `temp-vault-XXXXXX` name.

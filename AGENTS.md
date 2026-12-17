@@ -34,6 +34,7 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
 | Screenshots       | `npm run capture:screenshots` |
 | Demo film         | `npm run capture:films`       |
 | Commit (wizard)   | `npm run commit`              |
+| Release (local)   | `npm run release`             |
 
 ## Architecture
 
@@ -48,6 +49,12 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
   - `command-handlers/reload-folder-command-handler.ts` — `FolderCommandHandler`; reloads a single folder (non-recursive) from the folder context menu
   - `command-handlers/reload-folder-with-subfolders-command-handler.ts` — `FolderCommandHandler`; reloads a folder and its subfolders recursively
 - **`main` field** points to `src/main.ts` (Obsidian plugin source entry; built artifact is `dist/build/main.js`, not published to `npm`).
+
+## Releasing on CI
+
+- **A release is cut by `.github/workflows/release.yml`**, a `workflow_dispatch` caller of `@mnaoumov/obsidian-dev-toolkit`'s `obsidian-plugin-release.yml` in bump mode: `gh workflow run release.yml -f bump=<major|minor|patch|x.y.z>`, with `-f dry-run=true` to stop after the release script's dry run. It runs the gate and the desktop integration suite (on Linux, where the toolkit downloads Obsidian) on the head of `main`, pushes the tag, publishes and attests the release, and only then fast-forwards `main`. The local entry is `npm run release` (the script was `version` until 2026-12-17).
+- **The bump answers for every commit since the last tag.** The release script refuses a `patch` when a `feat` is unreleased, so pick the bump from the whole range, not from the change at hand.
+- **`@mnaoumov/obsidian-lib` is held at `~13.2.0` and `obsidian-integration-testing` at `~18.4.0`** until `@mnaoumov/obsidian-dev-toolkit` peer-accepts `obsidian-lib` 14; `pinned-versions.json` carries the check that says when to lift both.
 
 ## The demo film
 

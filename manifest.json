@@ -1,8 +1,8 @@
 {
   "id": "file-explorer-reload",
   "name": "File Explorer Reload",
-  "version": "1.6.0",
-  "minAppVersion": "1.15.1",
+  "version": "1.7.0",
+  "minAppVersion": "1.16.2",
   "description": "Brings the File Explorer pane back in line with the files on disk, after a file manager, a script or a sync client changed them while the app was open.",
   "author": "mnaoumov",
   "authorUrl": "https://github.com/mnaoumov",

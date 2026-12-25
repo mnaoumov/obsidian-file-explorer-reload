@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## 1.7.0
+
+This release has 2 new features, 2 fixes and 4 documentation changes. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **commands:** add `Request a feature` and `Start a discussion`
+- **settings:** link the update notice straight to the repository changelog
+
+### Fixed
+
+- **settings:** never save the defaults over settings that could not be read
+- **notices:** keep plugin notices until read, close update notice on any button
+
+### Documentation
+
+- rewrite the plugin description
+- migrate the README to the landing-page skeleton
+- record the hero demo film of a reload
+- build the documentation site from the demo vault
+
 ## 1.6.0
 
 This release has 1 new feature, 1 fix and 5 documentation changes. 5 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.

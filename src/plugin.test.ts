@@ -68,7 +68,7 @@ describe('Plugin', () => {
     castTo<AppGlobal>(window).app = savedGlobalApp;
   });
 
-  it('should register the reload command handlers in onloadImpl', async () => {
+  it('should register the community commands and the reload commands', async () => {
     const plugin = new Plugin(app, manifest);
     const addCommandSpy = vi.spyOn(plugin, 'addCommand');
 
@@ -80,10 +80,12 @@ describe('Plugin', () => {
       .filter((id) => id !== PLUGIN_BASE_OWNED_COMMAND_ID);
 
     expect(registeredCommandIds).toStrictEqual([
+      'report-bug',
+      'request-feature',
+      'start-discussion',
       'reload-file-explorer',
       'reload-folder',
       'reload-folder-with-subfolders',
-      'report-bug',
       'open-demo-vault'
     ]);
 

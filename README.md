@@ -62,7 +62,7 @@ More: [Reload file explorer](https://mnaoumov.dev/obsidian-file-explorer-reload/
 
 ### Settings
 
-Turn off **Show reload button** to hide the header button. **Commands and menus** takes the two folder items out of the right-click menu, or out of their submenu.
+Turn off **Show reload button** to hide the header button. **Commands and menus** takes the two folder items out of the right-click menu, or out of their submenu, and any command out of the Command Palette.
 
 More: [Settings](https://mnaoumov.dev/obsidian-file-explorer-reload/guides/settings/)
 
@@ -107,7 +107,7 @@ Last searched for similar plugins on 2026-11-20.
 
 Open issues through the [issue forms](https://github.com/mnaoumov/obsidian-file-explorer-reload/issues/new/choose), not as blank issues.
 
-To report a bug from inside Obsidian, run the `File Explorer Reload: Report a bug` command. It opens the bug form with the plugin version, the Obsidian version and your operating system already filled in.
+To report a bug from inside Obsidian, run the `File Explorer Reload: Report a bug` command. It opens the bug form with the plugin version, the Obsidian version and your operating system already filled in. `File Explorer Reload: Request a feature` opens the feature request form with the plugin version filled in, and `File Explorer Reload: Start a discussion` opens a new question in the repository's Discussions.
 
 Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing for you) skips the form, and `gh issue create --template` cannot load an issue form. In that case, open the matching form in [`.github/ISSUE_TEMPLATE/`](https://github.com/mnaoumov/obsidian-file-explorer-reload/tree/HEAD/.github/ISSUE_TEMPLATE), copy every field as a `### <label>` heading in the form's order, and fill in each one. Always state the plugin version, the Obsidian version and your operating system.
 

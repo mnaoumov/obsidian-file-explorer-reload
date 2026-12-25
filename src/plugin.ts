@@ -1,4 +1,3 @@
-import { OpenBugReportCommandHandler } from '@mnaoumov/obsidian-lib/command-handlers/open-bug-report-command-handler';
 import { OpenDemoVaultCommandHandler } from '@mnaoumov/obsidian-lib/command-handlers/open-demo-vault-command-handler';
 import { PluginSettingsTabComponent } from '@mnaoumov/obsidian-lib/components/plugin-settings-tab-component';
 import { PluginDataHandler } from '@mnaoumov/obsidian-lib/data-handler';
@@ -16,7 +15,13 @@ import { PluginSettingsComponent } from './plugin-settings-component.ts';
 import { PluginSettingsTab } from './plugin-settings-tab.ts';
 import { PluginSettings } from './plugin-settings.ts';
 
+const GITHUB_REPO = 'mnaoumov/obsidian-file-explorer-reload';
+
 export class Plugin extends PluginBase {
+  protected override getGitHubRepo(): string {
+    return GITHUB_REPO;
+  }
+
   protected override async onloadImpl(): Promise<void> {
     const pluginSettingsComponent = this.addChild(
       new PluginSettingsComponent({
@@ -29,7 +34,7 @@ export class Plugin extends PluginBase {
     this.addChild(
       new PluginSettingsTabComponent({
         commandHandlerComponent: this.commandHandlerComponent,
-        gitHubRepo: 'mnaoumov/obsidian-file-explorer-reload',
+        gitHubRepo: GITHUB_REPO,
         plugin: this,
         pluginSettingsTab: new PluginSettingsTab({
           plugin: this,
@@ -52,11 +57,6 @@ export class Plugin extends PluginBase {
       }),
       new ReloadFolderWithSubfoldersCommandHandler({
         fileExplorerReloader
-      }),
-      new OpenBugReportCommandHandler({
-        app: this.app,
-        gitHubRepo: 'mnaoumov/obsidian-file-explorer-reload',
-        pluginId: this.manifest.id
       }),
       new OpenDemoVaultCommandHandler({
         app: this.app,

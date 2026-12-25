@@ -11,9 +11,16 @@ Find them in Obsidian under **Settings → Community plugins → `File Explorer 
 
 ## Commands and menus
 
-The last section of the settings tab governs the **Reload folder** and **Reload folder with subfolders** items of the folder right-click menu, shown in [01 Reload file explorer](<./01 Reload file explorer.md>). It is stored under `__obsidianLib.commandSwitches`:
+The **Commands and menus** section of the settings tab governs the **Reload folder** and **Reload folder with subfolders** items of the folder right-click menu, shown in [01 Reload file explorer](<./01 Reload file explorer.md>). It is stored under `__obsidianLib.commandSwitches`:
 
 - `hiddenCommandIds`
-  - the commands taken out of the right-click menu. Empty by default. Turn a command's switch off, or click **Hide all**, to take items out; **Reset** brings them back.
+  - the commands taken out of the right-click menu. Empty by default. Turn a command's switch off, or click **Hide all in menus**, to take items out; **Reset** brings them back.
 - `shouldAddCommandsToSubmenu`
   - on or off. On by default: both items are in a submenu named after the plugin. Off: they are in the menu itself.
+
+## Commands in the command palette
+
+The settings tab also has a palette switch for each command of this plugin, the community commands `Report a bug`, `Request a feature` and `Start a discussion` included. It is stored beside the menu switches:
+
+- `hiddenPaletteCommandIds`
+  - the commands taken out of the Command Palette, whose hotkeys do nothing meanwhile. Empty by default. **Hide all in palette** takes every command out, and **Reset** brings them back.

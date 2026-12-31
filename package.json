@@ -52,7 +52,7 @@
     "css-what": "^8.1.0",
     "deepmerge-ts": "^8.0.3",
     "eslint": "$eslint",
-    "glob": "^15.0.12",
+    "glob": "^15.0.20",
     "katex": "^0.19.1",
     "typescript": "6.0.3",
     "parse5": "^8.1.1"

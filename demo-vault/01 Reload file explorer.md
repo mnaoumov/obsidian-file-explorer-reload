@@ -21,7 +21,7 @@ The pane falls behind mostly on a burst of outside changes, such as a sync clien
 
 The interesting state - a File Explorer that disagrees with the disk - needs a file to appear without Obsidian being told. The button below does exactly what alt-tabbing to your file manager would: it writes straight to disk with Node's `fs`, never through Obsidian's vault API.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Create a note on disk, behind Obsidian's back
 ---
@@ -32,7 +32,7 @@ Manual equivalent: create `Created on disk.md` inside `Materials/01 Reload file 
 
 Now look at **Demo folder** in the **File Explorer**. If the new note is not there, the pane is stale - which is the whole problem this plugin solves:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Reload File Explorer
 ---
@@ -45,7 +45,7 @@ The two folder commands are not offered as buttons on purpose: they act on the f
 
 To see what **Reload Folder with Subfolders** adds, put a file one level deeper:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Create a note one level deeper on disk
 ---
@@ -58,7 +58,7 @@ Right-click **Demo folder** and choose **Reload Folder**: the deeper note stays 
 
 When you are done, put the vault back the way it started:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Delete both created notes from disk
 ---
